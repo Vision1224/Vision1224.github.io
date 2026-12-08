@@ -14,3 +14,5 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 .hero h1+.role{margin:14px 0 22px;font-size:.9rem}.earlier{margin-top:8px}.earlier>summary{cursor:pointer;padding:16px 0;min-height:44px;font-weight:600;color:var(--green);list-style-position:inside}.earlier>summary:focus-visible{outline:3px solid #168a6a;outline-offset:4px}.earlier .timeline{border-top:1px solid var(--line)}
+
+p,li,dd,.feature-lede{text-wrap:pretty}h1,h2,h3{text-wrap:balance}
