@@ -16,3 +16,46 @@
 .hero h1+.role{margin:14px 0 22px;font-size:.9rem}.earlier{margin-top:8px}.earlier>summary{cursor:pointer;padding:16px 0;min-height:44px;font-weight:600;color:var(--green);list-style-position:inside}.earlier>summary:focus-visible{outline:3px solid #168a6a;outline-offset:4px}.earlier .timeline{border-top:1px solid var(--line)}
 
 p,li,dd,.feature-lede{text-wrap:pretty}h1,h2,h3{text-wrap:balance}
+
+/* ===== Design system v2: recruiter-first refinement =====
+   Tokens: 8px spacing scale, one accent (mint on dark, deep green on light), two radii.
+   Motion: CSS-only, transform/opacity, gated by prefers-reduced-motion; content is visible without JS or animation. */
+:root{--s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:72px;--r1:6px;--r2:12px;--accent:var(--green);--ease:cubic-bezier(.22,1,.36,1)}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-feature-settings:"kern","liga";line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--mint);color:#10271f}
+a{text-underline-offset:.2em;text-decoration-thickness:1px}
+a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.hero h1{font-size:clamp(2.75rem,6.4vw,5.25rem);letter-spacing:-.045em;line-height:.98}
+.lede{max-width:46ch}
+.section h2{font-size:clamp(1.75rem,3.2vw,2.6rem);letter-spacing:-.035em}
+.section-head{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:end;column-gap:var(--s5);margin-bottom:var(--s4);padding-bottom:var(--s3);border-bottom:1px solid var(--line)}
+.section-head>p{max-width:46ch;font-size:1rem}
+.impact dd,.glance dd,.job-meta time{font-variant-numeric:tabular-nums lining-nums}
+.impact dd{letter-spacing:-.045em}
+.btn{min-height:44px;align-items:center;border-radius:var(--r1)}
+.btn.ghost{border-color:transparent;color:#d2e1e4;padding-inline:12px;text-decoration:underline;text-underline-offset:.3em}
+.btn.ghost:hover{color:var(--mint)}
+.feature{border-radius:var(--r2);gap:var(--s5)}
+.project-cta{grid-column:1/-1;margin:var(--s1) 0 0}
+.feature .project-cta .btn.primary{background:var(--accent);color:#fff}
+@media(prefers-color-scheme:dark){.feature .project-cta .btn.primary{background:var(--mint);color:#10271f}}
+.spec dd{max-width:60ch}
+.repo-list b{display:inline-block}
+.top{position:sticky;top:0;z-index:10}
+@media(max-width:850px){.section-head{grid-template-columns:1fr;row-gap:var(--s1)}}
+/* hover + focus feedback (no layout shift: transform/opacity/colour only) */
+@media(prefers-reduced-motion:no-preference){
+  body,.top,.hero,.work-section,.contact,.feature,.btn,.repo-list a,.job,.skill-list>div{transition:background-color .25s ease,color .25s ease,border-color .25s ease}
+  .btn{transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .2s var(--ease)}
+  .btn:hover{transform:translateY(-1px)}.btn:active{transform:translateY(0)}
+  .repo-list b{transition:transform .2s var(--ease)}.repo-list a:hover b,.repo-list a:focus-visible b{transform:translate(2px,-2px)}
+  .top nav a{transition:color .2s ease}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .hero-copy>*,.glance>div{animation:rise .6s var(--ease) both}
+  .hero-copy>*:nth-child(2){animation-delay:.06s}.hero-copy>*:nth-child(3){animation-delay:.12s}.hero-copy>*:nth-child(4){animation-delay:.18s}.hero-copy>*:nth-child(5){animation-delay:.24s}
+  .glance>div:nth-child(1){animation-delay:.2s}.glance>div:nth-child(2){animation-delay:.26s}.glance>div:nth-child(3){animation-delay:.32s}.glance>div:nth-child(4){animation-delay:.38s}
+}
+.repo-list a:focus-visible,.top nav a:focus-visible,.btn:focus-visible{outline:3px solid #168a6a;outline-offset:4px;border-radius:var(--r1)}
+.hero a:focus-visible,.top a:focus-visible,.contact a:focus-visible{outline-color:var(--mint)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
