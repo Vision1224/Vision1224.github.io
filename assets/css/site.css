@@ -59,3 +59,10 @@ a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transpare
 .repo-list a:focus-visible,.top nav a:focus-visible,.btn:focus-visible{outline:3px solid #168a6a;outline-offset:4px;border-radius:var(--r1)}
 .hero a:focus-visible,.top a:focus-visible,.contact a:focus-visible{outline-color:var(--mint)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Taste house rule 5: underlines draw on hover/focus (transform only, motion-gated) */
+.top nav a{position:relative}
+.top nav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--mint);transform:scaleX(0);transform-origin:left}
+.top nav a:hover,.top nav a:focus-visible{text-decoration:none}
+.top nav a:hover::after,.top nav a:focus-visible::after{transform:scaleX(1)}
+@media(prefers-reduced-motion:no-preference){.top nav a::after{transition:transform .25s var(--ease)}}
