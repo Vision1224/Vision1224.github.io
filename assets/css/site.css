@@ -66,3 +66,6 @@ a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transpare
 .top nav a:hover,.top nav a:focus-visible{text-decoration:none}
 .top nav a:hover::after,.top nav a:focus-visible::after{transform:scaleX(1)}
 @media(prefers-reduced-motion:no-preference){.top nav a::after{transition:transform .25s var(--ease)}}
+
+/* UI/UX Pro Max "focus not obscured": keep focus clear of the sticky header where the nav wraps (112px on phones) */
+@media(max-width:850px){html{scroll-padding-top:128px}}
