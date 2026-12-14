@@ -2,13 +2,14 @@
 
 Published at https://vision1224.github.io/ through GitHub Pages.
 
-Static, dependency-free portfolio: semantic HTML, responsive CSS, native light/dark preferences and no JavaScript required. The landing page prioritizes professional impact, selected engineering work, experience, technical toolkit and hiring/contact information. Current private prototypes are clearly distinguished from public repositories and planned capabilities.
+Static, dependency-free portfolio: semantic HTML, responsive CSS, native light/dark preferences and self-hosted fonts (Schibsted Grotesk, JetBrains Mono). The page is complete without JavaScript; `assets/js/site.js` only adds progressive enhancements (scroll progress, nav scroll-spy, timeline spine, list reveals, metric count-up, copy-email). All motion respects `prefers-reduced-motion`.
 
 ## Edit and preview
 
 - `index.html`: content, links, metadata and structured profile.
-- `assets/css/site.css`: visual system, responsive layout, accessibility styles.
-- Existing `assets/js/site.js` is retained for history but is no longer loaded.
+- `assets/css/site.css`: visual system, responsive layout, motion.
+- `assets/js/site.js`: optional enhancements.
+- `assets/fonts/`: self-hosted WOFF2 variable fonts.
 
 Run `python -m http.server 8000` and open http://localhost:8000.
 
