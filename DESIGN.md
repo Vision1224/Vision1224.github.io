@@ -21,8 +21,9 @@ typography:
   lead: { fontFamily: Inter, fontSize: 1.15rem, fontWeight: 400, lineHeight: 1.55 }
   body-md: { fontFamily: Inter, fontSize: 16px, fontWeight: 400, lineHeight: 1.55 }
   label-section: { fontFamily: Inter, fontSize: 15px, fontWeight: 500, lineHeight: 1.55 }
-  label-button: { fontFamily: Inter, fontSize: 14px, fontWeight: 500, lineHeight: 1.55 }
+  label-button: { fontFamily: Inter, fontSize: 14px, fontWeight: 500 }
   body-sm: { fontFamily: Inter, fontSize: 13px, fontWeight: 400, lineHeight: 1.55 }
+  label-feature: { fontFamily: Inter, fontSize: 13px, fontWeight: 500, lineHeight: 1.55 }
   code: { fontFamily: "ui-monospace, Menlo, Consolas, monospace", fontSize: 12px, fontWeight: 400, lineHeight: 1.6 }
   code-preview: { fontFamily: "ui-monospace, Menlo, Consolas, monospace", fontSize: 11px, fontWeight: 400, lineHeight: 1.9 }
 rounded:
@@ -58,7 +59,7 @@ components:
   panel-label: { backgroundColor: "{colors.surface-container}", textColor: "{colors.secondary}", typography: "{typography.body-sm}" }
   panel-note: { backgroundColor: "{colors.surface-container}", textColor: "{colors.secondary-strong}" }
   panel-feature: { backgroundColor: "{colors.primary}", textColor: "{colors.on-primary}", rounded: "{rounded.lg}", padding: 32px }
-  panel-feature-label: { backgroundColor: "{colors.primary}", textColor: "{colors.on-primary-muted}", typography: "{typography.body-sm}" }
+  panel-feature-label: { backgroundColor: "{colors.primary}", textColor: "{colors.on-primary-muted}", typography: "{typography.label-feature}" }
   code-pane: { backgroundColor: "{colors.surface}", textColor: "{colors.primary}", typography: "{typography.code}", rounded: "{rounded.md}", padding: 12px }
   code-mark: { backgroundColor: "{colors.primary}", textColor: "{colors.on-primary}", rounded: "{rounded.xs}" }
 ---
@@ -79,7 +80,7 @@ There is no accent hue. Emphasis comes from black fill, size and space.
 - **Secondary (#6b6b66):** the quieter half of a headline, captions and dates.
 - **Secondary strong (#5c5c57):** small notes on gray panels, such as the demo and chat help text.
 - **Surface (#ffffff):** the page, the menu, buttons, inputs and code panes.
-- **Surface container (#f0f0ec):** preview tiles, panels and count badges. It darkens to #e9e9e3 on hover.
+- **Surface container (#f0f0ec):** preview tiles, panels and count badges. Preview tiles darken to #e9e9e3 on hover.
 - **Outline (#e4e4df):** hairline dividers and control borders.
 - **On primary (#ffffff) and muted (#c9c9c4):** text and labels on black.
 
@@ -91,7 +92,7 @@ The outline color is 1.28:1 against white. It is fine as a divider, but it must 
 
 Inter (self-hosted, `fonts/inter.woff2`) for everything, falling back to system fonts. Code uses the system monospace.
 
-Headings are medium (500), not bold, with tighter letter spacing as they grow. The tokens give the largest size. These shrink with the screen:
+Buttons keep the font's normal line height. The main headline and titles are medium (500), the large statement lines are regular (400), and only small labels such as job titles go to 600. All have tighter letter spacing as they grow. The tokens give the largest size. These shrink with the screen:
 
 | Token | CSS size |
 |---|---|
@@ -102,7 +103,7 @@ Headings are medium (500), not bold, with tighter letter spacing as they grow. T
 
 ## Layout
 
-One centered column, at most 1180px wide, with 20px on each side. Sections start 64px below the previous one with a number badge and a name, then a one-line statement whose second half is gray.
+One centered column, at most 1180px wide, with 20px on each side. Sections start 64px below the previous one with a number badge and a name. Most then have a short statement whose second half is gray.
 
 Tool cards sit three across, two below 900px and one below 620px. Case studies and demo panes go to one column below 900px. A small floating menu stays at the top center, and tightens below 420px.
 
@@ -116,13 +117,13 @@ Controls are pills. Panels and tiles have 12px corners, code panes 8px, small pr
 
 ## Motion & Micro-interaction
 
-Headline words rise in turn, sections fade up as they enter, and preview lines type in. Hover effects apply only on devices that can hover. Everything is visible without motion, and `prefers-reduced-motion` turns it off.
+Headline words rise in turn, sections fade up as they enter, and preview lines type in. The lift, shadow and fill on buttons and cards apply only on devices that can hover. Everything is visible without motion, and `prefers-reduced-motion` turns it off.
 
 ## Voice & Content Strategy
 
 - Plain, first person and specific. Say what was built and what changed.
 - Sentence case for headings and buttons.
-- Buttons name the action: "Email me", "Download resume", "Run".
+- Action buttons say what they do: "Email me", "Download resume", "Run". Links to a profile just name it.
 - Say when data is made up and what a number does or does not prove.
 - Claims about work match the resume.
 
@@ -147,7 +148,6 @@ These have their own look and were not changed:
 | Product | What it uses now |
 |---|---|
 | Cybersecurity Automation HTML report | System fonts, cool slate and navy blues, colored severity badges |
-| AgentTerminal | A dark terminal theme with blue and purple accents |
 | SSIS Package Validator | Standard terminal colors for pass, fail and severity |
 
 A terminal tool should keep colors that suit a terminal. The HTML report is the one place where adopting these tokens would make a visible difference.
