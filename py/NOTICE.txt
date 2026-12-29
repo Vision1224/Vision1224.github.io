@@ -1,0 +1,2 @@
+pyodide.*, stdlib.bin: Pyodide 314.0.8, Mozilla Public License 2.0, https://github.com/pyodide/pyodide
+tools.json: Python source of support-engineer-toolkit, sql-optimizer-toolkit and ssis-package-validator (MIT).

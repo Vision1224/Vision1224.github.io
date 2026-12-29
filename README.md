@@ -1,20 +1,15 @@
-# Damian Valencia — engineering portfolio
+# Damian Valencia, portfolio
 
 Published at https://vision1224.github.io/ through GitHub Pages.
 
-Static, dependency-free portfolio: semantic HTML, responsive CSS, native light/dark preferences and self-hosted fonts (Schibsted Grotesk, JetBrains Mono). The page is complete without JavaScript; `assets/js/site.js` only adds progressive enhancements (scroll progress, nav scroll-spy, timeline spine, list reveals, metric count-up, copy-email). All motion respects `prefers-reduced-motion`.
+A static site with no build step and no third-party requests from the page itself, apart from the chat.
 
-## Edit and preview
+- `index.html`, `site.css`: content and layout.
+- `motion.js`, `site.js`: animations and the copy-email button. The page reads fine without them.
+- `demos.js`, `py/`: three of my tools running in the browser with Pyodide (see `py/NOTICE.txt`). Sample secrets are made up.
+- `chat.js`: "Ask about me", answered by a small Cloudflare Worker from the text of this page.
+- `recovery.mp4`: a recorded run of [Data Integration Patterns](https://github.com/Vision1224/data-integration-patterns) on synthetic data.
 
-- `index.html`: content, links, metadata and structured profile.
-- `assets/css/site.css`: visual system, responsive layout, motion.
-- `assets/js/site.js`: optional enhancements.
-- `assets/fonts/`: self-hosted WOFF2 variable fonts.
+Preview with `python -m http.server 8000` and open http://localhost:8000.
 
-Run `python -m http.server 8000` and open http://localhost:8000.
-
-## Release review
-
-Check resume dates and metric wording against the approved facts file. Test desktop and narrow mobile layouts, keyboard navigation, contrast, light and dark themes, contact links and project links. No private code, personal documents or application records belong here.
-
-MIT. See LICENSE.
+MIT, see LICENSE. Fonts and Pyodide keep their own licenses.
