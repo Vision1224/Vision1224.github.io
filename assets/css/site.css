@@ -123,35 +123,15 @@ p,li,dd{text-wrap:pretty}h1,h2,h3{text-wrap:balance}
 .earlier .timeline{--p:1}
 
 /* ---------- Projects ---------- */
-.feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:var(--r2);padding:clamp(24px,4vw,44px);position:relative;overflow:hidden}
-.feature>*{position:relative}
-.feature::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at 0% 0%,color-mix(in srgb,var(--mint) 18%,transparent),transparent 70%);opacity:.55;pointer-events:none}
-.project-state{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.74rem;font-weight:500;color:var(--green);margin:0 0 14px}
-.project-state::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
-.feature h3{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.035em;margin:0;line-height:1.08}
-.feature p:not(.project-state):not(.stack){color:var(--muted)}
-.feature .feature-lede{font-size:1.14rem;font-weight:600;color:var(--ink)!important;margin-top:14px}
-.spec{margin:0;border-top:1px solid var(--line)}
-.spec>div{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
-.spec dt{font-family:var(--mono);font-size:.74rem;font-weight:500;color:var(--green);padding-top:3px}.spec dd{margin:0;color:var(--muted);max-width:60ch}
-.project-cta{grid-column:1/-1;margin:8px 0 0}
-.feature .project-cta .btn.primary{background:var(--ink);color:var(--paper)}
-.feature .project-cta .btn.primary:hover{background:var(--green);color:#fff}
-@media(prefers-color-scheme:dark){.feature .project-cta .btn.primary,.feature .project-cta .btn.primary:hover{background:var(--mint);color:#0b241c}}
-.project{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) auto;gap:12px 36px;align-items:baseline;border-bottom:1px solid var(--line);padding:28px 0}
-.project:first-of-type{margin-top:16px;border-top:1px solid var(--line)}
-.project h3,.public-heading h3,.education h3{font-size:1.3rem;line-height:1.25;letter-spacing:-.02em;margin:0}
-.project .project-state{margin:0 0 8px}
-.project p:not(.stack):not(.project-state){color:var(--muted);margin:0}
-.stack{font-family:var(--mono);font-size:.76rem;font-weight:500;color:var(--green);margin:0;white-space:nowrap}
-.public-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:48px;margin-bottom:12px}
-.public-heading a{font-size:.9rem;color:var(--green);font-weight:650;padding-block:10px}
-.repo-list{border-top:1px solid var(--line)}
-.repo-list a{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) auto;align-items:center;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none}
-.repo-list a::before{content:"";position:absolute;inset:0 -12px;z-index:-1;border-radius:var(--r1);background:color-mix(in srgb,var(--mint) 14%,transparent);opacity:0}
-.repo-list a:hover::before,.repo-list a:focus-visible::before{opacity:1}
-.repo-list strong{font-size:.98rem}.repo-list a:hover strong{text-decoration:underline;text-underline-offset:4px}
-.repo-list span{color:var(--muted);font-size:.9rem}.repo-list b{color:var(--green);display:inline-block}
+.project{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,.6fr);gap:12px 36px;align-items:baseline;border-bottom:1px solid var(--line);padding:28px 0}
+.project:first-of-type{border-top:1px solid var(--line)}
+.project h3,.education h3{font-size:1.3rem;line-height:1.25;letter-spacing:-.02em;margin:0}
+.project h3 a{display:inline-block;padding-block:4px}
+.project h3 a:hover{color:var(--green)}
+.project p:not(.stack){color:var(--muted);margin:0}
+.stack{font-family:var(--mono);font-size:.76rem;font-weight:500;color:var(--green);margin:0}
+.all-repos{margin:20px 0 0}
+.all-repos a{display:inline-block;font-size:.9rem;color:var(--green);font-weight:650;padding-block:10px}
 
 /* ---------- Skills / education ---------- */
 .skill-list{margin:0;border-top:1px solid var(--line)}
@@ -174,21 +154,20 @@ p,li,dd{text-wrap:pretty}h1,h2,h3{text-wrap:balance}
 /* ---------- Responsive ---------- */
 @media(max-width:900px){
   html{scroll-padding-top:120px}
-  .hero-inner,.section-head,.feature,.contact-inner{grid-template-columns:1fr}
+  .hero-inner,.section-head,.contact-inner{grid-template-columns:1fr}
   .section-head{gap:12px}
   .glance{grid-template-columns:repeat(2,minmax(0,1fr))}
   .glance>div:nth-child(2){border-right:0;margin-right:0}
   .glance>div:nth-child(n+3){border-top:1px solid var(--dark-line)}
   .impact dl{grid-template-columns:repeat(2,1fr);gap:28px 16px}
   .timeline{--meta:11rem;--gap:28px}
-  .project{grid-template-columns:1fr}.stack{white-space:normal}
+  .project{grid-template-columns:1fr}
 }
 @media(max-width:560px){
   .wrap,.nav-wrap,.hero-inner,.glance{width:calc(100% - 36px)}
   .nav-wrap{gap:6px;padding-block:10px}.top nav{gap:0;margin-inline:-12px}.top nav a{padding:8px 10px;font-size:.84rem}
   .hero h1{font-size:clamp(2.6rem,13vw,3.6rem)}
   .term-body{font-size:.78rem;min-height:14.5rem}
-  .spec>div{grid-template-columns:1fr;gap:2px}
   .timeline{--meta:0px;--gap:0px}
   .timeline::before,.timeline::after{left:5px}
   .job{grid-template-columns:1fr;gap:4px;padding-left:30px}
@@ -196,21 +175,17 @@ p,li,dd{text-wrap:pretty}h1,h2,h3{text-wrap:balance}
   .job>ul,.job>h3,.job-meta{grid-column:1;grid-row:auto}
   .job-meta{flex-direction:row;flex-wrap:wrap;gap:2px 12px}
   .impact dl>div{padding-left:12px}
-  .repo-list a{grid-template-columns:1fr auto;gap:4px 12px}.repo-list span{grid-column:1;grid-row:2}.repo-list b{grid-column:2;grid-row:1/3}
   .skill-list>div{grid-template-columns:1fr;gap:4px}
-  .section{padding-block:52px}.feature{padding:20px}.foot{flex-direction:column}
+  .section{padding-block:52px}.foot{flex-direction:column}
 }
 
 /* ---------- Motion (opt-in; default state is fully visible) ---------- */
 @media(prefers-reduced-motion:no-preference){
-  body,.top,.btn,.repo-list a,.top nav a{transition:background-color .25s ease,color .25s ease,border-color .25s ease}
+  body,.top,.btn,.top nav a{transition:background-color .25s ease,color .25s ease,border-color .25s ease}
   .top nav a::after{transition:transform .3s var(--ease)}
   .btn{transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .2s var(--ease)}
   .btn:active{transform:scale(.98)}
-  .repo-list a::before{transition:opacity .2s ease}
-  .repo-list b{transition:transform .25s var(--ease)}.repo-list a:hover b,.repo-list a:focus-visible b{transform:translate(3px,-3px)}
   .timeline::after{transition:transform .15s linear}
-  .feature::before{transition:opacity .4s ease}.feature:hover::before{opacity:.9}
 
   @keyframes up{from{transform:translateY(105%)}to{transform:none}}
   @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
