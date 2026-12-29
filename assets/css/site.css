@@ -123,7 +123,7 @@ p,li,dd{text-wrap:pretty}h1,h2,h3{text-wrap:balance}
 .earlier .timeline{--p:1}
 
 /* ---------- Projects ---------- */
-.project{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,.6fr);gap:12px 36px;align-items:baseline;border-bottom:1px solid var(--line);padding:28px 0}
+.project{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,.6fr);gap:12px 36px;align-items:start;border-bottom:1px solid var(--line);padding:28px 0}
 .project:first-of-type{border-top:1px solid var(--line)}
 .project h3,.education h3{font-size:1.3rem;line-height:1.25;letter-spacing:-.02em;margin:0}
 .project h3 a{display:inline-block;padding-block:4px}
