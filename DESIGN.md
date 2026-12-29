@@ -92,7 +92,7 @@ The outline color is 1.28:1 against white. It is fine as a divider, but it must 
 
 Inter (self-hosted, `fonts/inter.woff2`) for everything, falling back to system fonts. Code uses the system monospace.
 
-Buttons keep the font's normal line height. The main headline and titles are medium (500), the large statement lines are regular (400), and only small labels such as job titles go to 600. All have tighter letter spacing as they grow. The tokens give the largest size. These shrink with the screen:
+Buttons keep the font's normal line height. The main headline and titles are medium (500), the large statement lines are regular (400), and only small labels such as job titles go to 600. Letter spacing tightens as headings grow. The tokens give the largest size. These shrink with the screen:
 
 | Token | CSS size |
 |---|---|
