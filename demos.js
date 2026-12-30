@@ -8,19 +8,21 @@ var tools={
   sql:{note:'Reads a SQL Server execution plan (.sqlplan XML) and lists what slows it down.'},
   ssis:{note:'Checks an SSIS package (.dtsx XML) for broken references and risky settings.'}
 };
-var LIMIT=100000,current='logs',samples=null,python=null,typed={};
+var LIMIT=100000,current='logs',samples=null,loaded=null,python=null,typed={};
 box.hidden=false;
 
 function get(url){return fetch(url).then(function(r){if(!r.ok)throw new Error(url+' '+r.status);return r.json()})}
-function loadSamples(){return samples||(samples=get('py/samples.json').catch(function(e){samples=null;throw e}))}
+function loadSamples(){return samples||(samples=get('py/samples.json').then(function(s){return loaded=s}).catch(function(e){samples=null;throw e}))}
 function show(name,fresh){
-  if(samples&&input.value)typed[current]=input.value;
+  if(input.value)typed[current]=input.value;
   if(fresh)delete typed[name];
   current=name;
   tabs.forEach(function(t){t.setAttribute('aria-pressed',String(t.dataset.tool===name))});
   note.textContent=tools[name].note;
   output.textContent='';status.textContent='';
-  loadSamples().then(function(s){if(current===name)input.value=typed[name]||s[name]},function(){status.textContent='The sample could not load. You can still paste your own text.'});
+  input.value=typed[name]||(loaded?loaded[name]:'');
+  // the sample may still be on its way, so never write over anything typed meanwhile
+  loadSamples().then(function(s){if(current===name&&!input.value)input.value=s[name]},function(){status.textContent='The sample could not load. You can still paste your own text.'});
 }
 function startPython(){
   return python||(python=new Promise(function(ok,fail){
@@ -77,8 +79,23 @@ function print(text){
   });
   output.scrollTop=0;
 }
-run.addEventListener('click',function(){
+run.addEventListener('click',function start(){
   var name=current,text=input.value;
+  if(!text&&!loaded){
+    // pressed before the sample arrived: wait for it, then run
+    run.disabled=true;
+    status.textContent='Loading the sample…';
+    loadSamples().then(function(s){
+      run.disabled=false;
+      if(current!==name)return;
+      if(!input.value)input.value=s[name];
+      start();
+    },function(){
+      run.disabled=false;
+      if(current===name)status.textContent='The sample could not load. You can still paste your own text.';
+    });
+    return;
+  }
   if(!text.trim()){status.textContent='Paste some text first, or reset the sample.';return}
   if(text.length>LIMIT){status.textContent='That is more than this demo takes (100,000 characters).';return}
   run.disabled=true;
